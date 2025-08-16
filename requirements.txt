@@ -1,0 +1,20 @@
+# Core dependencies cho BLEU RAG
+langchain==0.1.20
+langchain-community==0.0.38
+langchain-core==0.1.52
+
+# Ollama client
+ollama==0.1.9
+
+# NLTK cho BLEU score
+nltk==3.8.1
+
+# Data processing
+pandas==2.2.2
+numpy==1.26.4
+
+# Web framework
+flask==3.0.3
+
+# Additional utilities
+requests==2.31.0

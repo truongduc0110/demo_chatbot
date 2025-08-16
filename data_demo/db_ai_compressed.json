@@ -1,0 +1,136 @@
+{
+  "name": "Blog System",
+  "desc": "Sample blog system database schema",
+  "tables": [
+    {
+      "name": "User",
+      "cols": [
+        {
+          "name": "id",
+          "type": "ID",
+          "pk": true
+        },
+        {
+          "name": "username",
+          "type": "STR"
+        },
+        {
+          "name": "email",
+          "type": "STR"
+        },
+        {
+          "name": "password",
+          "type": "STR"
+        },
+        {
+          "name": "full_name",
+          "type": "STR",
+          "null": true
+        },
+        {
+          "name": "created_at",
+          "type": "TIME"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIME"
+        }
+      ]
+    },
+    {
+      "name": "Post",
+      "cols": [
+        {
+          "name": "id",
+          "type": "ID",
+          "pk": true
+        },
+        {
+          "name": "title",
+          "type": "STR"
+        },
+        {
+          "name": "content",
+          "type": "TXT",
+          "null": true
+        },
+        {
+          "name": "user_id",
+          "type": "ID",
+          "fk": {
+            "table": "User",
+            "col": "id"
+          }
+        },
+        {
+          "name": "status",
+          "type": "STR"
+        },
+        {
+          "name": "published_at",
+          "type": "TIME",
+          "null": true
+        },
+        {
+          "name": "created_at",
+          "type": "TIME"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIME"
+        }
+      ]
+    },
+    {
+      "name": "Comment",
+      "cols": [
+        {
+          "name": "id",
+          "type": "ID",
+          "pk": true
+        },
+        {
+          "name": "content",
+          "type": "TXT"
+        },
+        {
+          "name": "post_id",
+          "type": "ID",
+          "fk": {
+            "table": "Post",
+            "col": "id"
+          }
+        },
+        {
+          "name": "user_id",
+          "type": "ID",
+          "fk": {
+            "table": "User",
+            "col": "id"
+          }
+        },
+        {
+          "name": "parent_comment_id",
+          "type": "ID",
+          "null": true,
+          "fk": {
+            "table": "Comment",
+            "col": "id"
+          }
+        },
+        {
+          "name": "status",
+          "type": "STR"
+        },
+        {
+          "name": "created_at",
+          "type": "TIME"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIME"
+        }
+      ]
+    }
+  ]
+}

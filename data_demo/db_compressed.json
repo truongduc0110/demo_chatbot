@@ -1,0 +1,308 @@
+{
+  "id": 3,
+  "name": "Blog System",
+  "description": "Sample blog system database schema",
+  "models": [
+    {
+      "id": 7,
+      "nodeId": "model_user",
+      "name": "User",
+      "modelType": "TABLE",
+      "positionX": 100.0,
+      "positionY": 300.0,
+      "attributes": [
+        {
+          "id": 26,
+          "name": "id",
+          "dataType": "BIGINT(20)",
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isForeignKey": false,
+          "attributeOrder": 0,
+          "length": 20,
+          "hasIndex": true,
+          "indexName": "PRIMARY",
+          "indexType": "PRIMARY"
+        },
+        {
+          "id": 27,
+          "name": "username",
+          "dataType": "VARCHAR(255)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "attributeOrder": 1,
+          "length": 255
+        },
+        {
+          "id": 28,
+          "name": "email",
+          "dataType": "VARCHAR(255)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "attributeOrder": 2,
+          "length": 255
+        },
+        {
+          "id": 29,
+          "name": "password",
+          "dataType": "VARCHAR(255)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "attributeOrder": 3,
+          "length": 255
+        },
+        {
+          "id": 30,
+          "name": "full_name",
+          "dataType": "VARCHAR(255)",
+          "isNullable": true,
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "attributeOrder": 4,
+          "length": 255
+        },
+        {
+          "id": 31,
+          "name": "created_at",
+          "dataType": "TIMESTAMP",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "attributeOrder": 5
+        },
+        {
+          "id": 32,
+          "name": "updated_at",
+          "dataType": "TIMESTAMP",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "attributeOrder": 6
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "nodeId": "model_post",
+      "name": "Post",
+      "modelType": "TABLE",
+      "positionX": 500.0,
+      "positionY": 100.0,
+      "attributes": [
+        {
+          "id": 33,
+          "name": "id",
+          "dataType": "BIGINT(20)",
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isForeignKey": false,
+          "attributeOrder": 0,
+          "length": 20,
+          "hasIndex": true,
+          "indexName": "PRIMARY",
+          "indexType": "PRIMARY"
+        },
+        {
+          "id": 34,
+          "name": "title",
+          "dataType": "VARCHAR(255)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "attributeOrder": 1,
+          "length": 255
+        },
+        {
+          "id": 35,
+          "name": "content",
+          "dataType": "TEXT",
+          "isNullable": true,
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "attributeOrder": 2
+        },
+        {
+          "id": 36,
+          "name": "user_id",
+          "dataType": "BIGINT(20)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isForeignKey": true,
+          "attributeOrder": 3,
+          "length": 20,
+          "hasIndex": true,
+          "indexName": "idx_post_user_id",
+          "indexType": "INDEX",
+          "connection": {
+            "id": 1,
+            "connectionType": "MANY_TO_ONE",
+            "targetModelName": "User",
+            "targetAttributeName": "id",
+            "foreignKeyName": "fk_post_user"
+          }
+        },
+        {
+          "id": 37,
+          "name": "status",
+          "dataType": "VARCHAR(255)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "attributeOrder": 4,
+          "length": 255
+        },
+        {
+          "id": 38,
+          "name": "published_at",
+          "dataType": "TIMESTAMP",
+          "isNullable": true,
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "attributeOrder": 5
+        },
+        {
+          "id": 39,
+          "name": "created_at",
+          "dataType": "TIMESTAMP",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "attributeOrder": 6
+        },
+        {
+          "id": 40,
+          "name": "updated_at",
+          "dataType": "TIMESTAMP",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "attributeOrder": 7
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "nodeId": "model_comment",
+      "name": "Comment",
+      "modelType": "TABLE",
+      "positionX": 500.0,
+      "positionY": 500.0,
+      "backgroundColor": "#ffffff",
+      "attributes": [
+        {
+          "id": 41,
+          "name": "id",
+          "dataType": "BIGINT(20)",
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "isForeignKey": false,
+          "attributeOrder": 0,
+          "length": 20,
+          "hasIndex": true,
+          "indexName": "PRIMARY",
+          "indexType": "PRIMARY"
+        },
+        {
+          "id": 42,
+          "name": "content",
+          "dataType": "TEXT",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "attributeOrder": 1
+        },
+        {
+          "id": 43,
+          "name": "post_id",
+          "dataType": "BIGINT(20)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isForeignKey": true,
+          "attributeOrder": 2,
+          "length": 20,
+          "hasIndex": true,
+          "indexName": "idx_comment_post_id",
+          "indexType": "INDEX",
+          "connection": {
+            "id": 2,
+            "connectionType": "MANY_TO_ONE",
+            "targetModelName": "Post",
+            "targetAttributeName": "id",
+            "foreignKeyName": "fk_comment_post"
+          }
+        },
+        {
+          "id": 44,
+          "name": "user_id",
+          "dataType": "BIGINT(20)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isForeignKey": true,
+          "attributeOrder": 3,
+          "length": 20,
+          "hasIndex": true,
+          "indexName": "idx_comment_user_id",
+          "indexType": "INDEX",
+          "connection": {
+            "id": 3,
+            "connectionType": "MANY_TO_ONE",
+            "targetModelName": "User",
+            "targetAttributeName": "id",
+            "foreignKeyName": "fk_comment_user"
+          }
+        },
+        {
+          "id": 45,
+          "name": "parent_comment_id",
+          "dataType": "BIGINT(20)",
+          "isNullable": true,
+          "isPrimaryKey": false,
+          "isForeignKey": true,
+          "attributeOrder": 4,
+          "length": 20,
+          "hasIndex": true,
+          "indexName": "idx_comment_parent_comment_id",
+          "indexType": "INDEX",
+          "connection": {
+            "id": 4,
+            "connectionType": "MANY_TO_ONE",
+            "targetModelName": "Comment",
+            "targetAttributeName": "id",
+            "foreignKeyName": "fk_comment_parent"
+          }
+        },
+        {
+          "id": 46,
+          "name": "status",
+          "dataType": "VARCHAR(255)",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "attributeOrder": 5,
+          "length": 255
+        },
+        {
+          "id": 47,
+          "name": "created_at",
+          "dataType": "TIMESTAMP",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "attributeOrder": 6
+        },
+        {
+          "id": 48,
+          "name": "updated_at",
+          "dataType": "TIMESTAMP",
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "attributeOrder": 7
+        }
+      ]
+    }
+  ]
+}
